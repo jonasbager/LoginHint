@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --fg: #111827; --muted: #6b7280; --bg: #ffffff; --card: #f3f4f6; --line: #e5e7eb; --danger: #b91c1c;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #f3f4f6; --muted: #9ca3af; --bg: #1f2937; --card: #111827; --line: #374151; --danger: #f87171; }
+}
+body { margin: 0; width: 340px; padding: 12px; color: var(--fg); background: var(--bg); }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+h1 { font-size: 15px; margin: 0; }
+.tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+#current { background: var(--card); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+.site { font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; }
+.entries li { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.badge {
+  flex: none; min-width: 22px; height: 18px; padding: 0 4px; border-radius: 4px;
+  color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.when { color: var(--muted); font-size: 12px; white-space: nowrap; }
+input[type=search] { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.sites { max-height: 300px; overflow-y: auto; margin-top: 8px; }
+.sites > li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.sites > li:last-child { border-bottom: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; }
+.forget { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12px; padding: 0; }
+.forget:hover { color: var(--danger); }
+.muted { color: var(--muted); }
+details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; color: var(--muted); }
+details label { display: block; margin: 8px 0; }
+.buttons { display: flex; gap: 8px; margin-top: 8px; }
+button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+button.danger { color: var(--danger); }

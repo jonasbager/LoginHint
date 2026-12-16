@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LoginHint</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>LoginHint</h1>
+    <span class="tag" title="This extension cannot make network requests">offline</span>
+  </header>
+
+  <section id="current" hidden>
+    <div class="label">This site</div>
+    <div id="current-site" class="site"></div>
+    <ul id="current-entries" class="entries"></ul>
+  </section>
+
+  <section>
+    <input id="filter" type="search" placeholder="Filter sites…" autocomplete="off">
+    <ul id="list" class="sites"></ul>
+    <p id="empty" class="muted" hidden>Nothing remembered yet. Sign in to a site with Google or GitHub and it will show up here.</p>
+  </section>
+
+  <details>
+    <summary>Settings &amp; data</summary>
+    <label><input type="checkbox" id="mask"> Mask emails (j•••@example.com) — also masks existing records, irreversibly</label>
+    <label><input type="checkbox" id="sync"> Sync via your Chrome profile</label>
+    <div class="buttons">
+      <button id="export">Export JSON</button>
+      <button id="wipe" class="danger">Wipe all</button>
+    </div>
+    <p id="status" class="muted" role="status"></p>
+  </details>
+</body>
+</html>

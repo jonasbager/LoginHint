@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "LoginHint",
+  "short_name": "LoginHint",
+  "version": "0.1.0",
+  "description": "Remembers which login method and account you used on each site. Local-only, no network access.",
+  "minimum_chrome_version": "116",
+  "permissions": ["webNavigation", "storage"],
+  "host_permissions": [
+    "https://accounts.google.com/*",
+    "https://github.com/login/oauth/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://accounts.google.com/*"],
+      "js": ["src/adapters/google.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://github.com/login/oauth/*"],
+      "js": ["src/adapters/github.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "LoginHint",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
